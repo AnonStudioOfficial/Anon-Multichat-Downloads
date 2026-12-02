@@ -6,10 +6,10 @@ Este repositório distribui o aplicativo. O desenvolvimento é mantido em reposi
 
 ## Download e instalação
 
-**[Baixar instalador .exe — Revisão 5](https://github.com/AnonStudioOfficial/Anon-Multichat-Downloads/releases/download/v6.1.0-beta.7.2.5/ANON-Multichat-6.1.0-beta.7.2.5-Setup-x64.exe)** · [Notas da versão e integridade](https://github.com/AnonStudioOfficial/Anon-Multichat-Downloads/releases/tag/v6.1.0-beta.7.2.5)
+**[Baixar instalador .exe — Revisão 8](https://github.com/AnonStudioOfficial/Anon-Multichat-Downloads/releases/download/v6.1.0-beta.7.2.8/ANON-Multichat-6.1.0-beta.7.2.8-Setup-x64.exe)** · [Notas da versão e integridade](https://github.com/AnonStudioOfficial/Anon-Multichat-Downloads/releases/tag/v6.1.0-beta.7.2.8)
 
 1. Encerre o Multichat pela bandeja em **Sair**.
-2. Baixe e execute `ANON-Multichat-6.1.0-beta.7.2.5-Setup-x64.exe`.
+2. Baixe e execute `ANON-Multichat-6.1.0-beta.7.2.8-Setup-x64.exe`.
 3. Siga o instalador em português e abra pelo atalho **ANON Multichat Beta**.
 4. Configure suas plataformas no botão **Plataformas**, caso ainda não estejam configuradas.
 
