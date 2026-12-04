@@ -6,16 +6,22 @@ Este repositório distribui o aplicativo. O desenvolvimento é mantido em reposi
 
 ## Download e instalação
 
-**[Baixar instalador .exe — Revisão 9](https://github.com/AnonStudioOfficial/Anon-Multichat-Downloads/releases/download/v6.1.0-beta.7.2.9/ANON-Multichat-6.1.0-beta.7.2.9-Setup-x64.exe)** · [Notas da versão e integridade](https://github.com/AnonStudioOfficial/Anon-Multichat-Downloads/releases/tag/v6.1.0-beta.7.2.9)
+**[Baixar instalador .exe — 6.2.0 Beta 1](https://github.com/AnonStudioOfficial/Anon-Multichat-Downloads/releases/download/v6.2.0-beta.1/ANON-Multichat-6.2.0-beta.1-Setup-x64.exe)** · [Notas da versão e integridade](https://github.com/AnonStudioOfficial/Anon-Multichat-Downloads/releases/tag/v6.2.0-beta.1)
 
 1. Encerre o Multichat pela bandeja em **Sair**.
-2. Baixe e execute `ANON-Multichat-6.1.0-beta.7.2.9-Setup-x64.exe`.
+2. Baixe e execute `ANON-Multichat-6.2.0-beta.1-Setup-x64.exe`.
 3. Siga o instalador em português e abra pelo atalho **Anon Multichat**.
 4. Configure suas plataformas no botão **Plataformas**, caso ainda não estejam configuradas.
 
 A instalação é por usuário, sem exigir administrador. Contas, preferências e links do OBS permanecem no perfil local existente. Evite abrir a cópia portátil antiga depois de instalar.
 
 Esta é uma versão Beta, ainda sem assinatura digital de editor. Os testes automatizados e de empacotamento passaram; a validação completa de instalação, atualização e desinstalação em Windows de teste continua necessária. Consulte `INSTALACAO.md` e `GUIA-DO-USUARIO.md` incluídos com o aplicativo.
+
+## Personalização de chat, eventos e alertas
+
+Em **Configurações → Overlays → Personalizar fontes, alertas e repetição**, ajuste a tipografia, os modelos de alertas e o agrupamento de presentes e compartilhamentos. Os modelos podem ser exportados e importados com suas mídias, sem incluir contas ou sessões.
+
+Os avisos de novas versões usam exclusivamente o canal **anon-multichat**. Consulte [a configuração dos avisos](AVISOS-GITHUB.md).
 
 ## OBS
 

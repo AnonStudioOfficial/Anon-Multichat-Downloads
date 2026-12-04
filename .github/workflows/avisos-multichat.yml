@@ -1,0 +1,52 @@
+name: Avisos do Anon Multichat
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: anon-multichat-announcement-${{ github.event.release.id || github.run_id }}
+  cancel-in-progress: false
+jobs:
+  avisar-multichat:
+    if: github.repository == 'AnonStudioOfficial/Anon-Multichat-Downloads' && vars.ANON_MULTICHAT_DISCORD_CHANNEL_ID != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      DISCORD_WEBHOOK: ${{ secrets.ANON_MULTICHAT_DISCORD_WEBHOOK }}
+      EXPECTED_CHANNEL_ID: ${{ vars.ANON_MULTICHAT_DISCORD_CHANNEL_ID }}
+    steps:
+      - name: Avisar exclusivamente no canal anon-multichat
+        shell: python
+        run: |
+          import json, os, re, urllib.request, urllib.error
+          webhook = os.environ.get('DISCORD_WEBHOOK', '')
+          channel = os.environ.get('EXPECTED_CHANNEL_ID', '')
+          if not re.fullmatch(r'https://discord\.com/api/webhooks/[0-9]+/[A-Za-z0-9_-]+', webhook):
+              raise SystemExit('Configure o secret ANON_MULTICHAT_DISCORD_WEBHOOK para o canal anon-multichat.')
+          if not re.fullmatch(r'[0-9]{15,24}', channel):
+              raise SystemExit('Configure a variável ANON_MULTICHAT_DISCORD_CHANNEL_ID com o ID do canal anon-multichat.')
+          def call(url, data=None):
+              request = urllib.request.Request(url, data=None if data is None else json.dumps(data).encode(), headers={'Content-Type':'application/json','User-Agent':'Anon-Multichat-Release'})
+              try:
+                  with urllib.request.urlopen(request, timeout=20) as response:
+                      body = response.read()
+                      return json.loads(body) if body else {}
+              except urllib.error.HTTPError as error:
+                  raise SystemExit('Falha na integração HTTP ' + str(error.code)) from None
+              except Exception:
+                  raise SystemExit('Falha de rede na integração; valores sensíveis omitidos.') from None
+          metadata = call(webhook)
+          if str(metadata.get('channel_id', '')) != channel:
+              raise SystemExit('Envio bloqueado: o webhook não pertence ao canal anon-multichat configurado.')
+          with open(os.environ['GITHUB_EVENT_PATH'], encoding='utf-8') as stream:
+              event = json.load(stream)
+          release = event.get('release') or call('https://api.github.com/repos/AnonStudioOfficial/Anon-Multichat-Downloads/releases/latest')
+          url = release.get('html_url', '')
+          if release.get('draft') or not url.startswith('https://github.com/AnonStudioOfficial/Anon-Multichat-Downloads/releases/tag/'):
+              raise SystemExit('Apenas releases públicas do Anon Multichat podem gerar avisos.')
+          payload = {'username':'Anon Multichat','allowed_mentions':{'parse':[]},'embeds':[{'title':'Nova versão do Anon Multichat','description':'Versão ' + str(release.get('tag_name','')) + '\nAtualização gratuita disponível para Windows.','url':url,'color':11703789,'fields':[{'name':'Como atualizar','value':'Saia do Multichat pela bandeja, execute o instalador e abra pelo atalho Anon Multichat. Suas configurações são preservadas.'}]}]}
+          call(webhook, payload)
+          print('Aviso enviado ao canal exclusivo do Anon Multichat.')
+
