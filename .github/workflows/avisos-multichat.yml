@@ -46,7 +46,13 @@ jobs:
           url = release.get('html_url', '')
           if release.get('draft') or not url.startswith('https://github.com/AnonStudioOfficial/Anon-Multichat-Downloads/releases/tag/'):
               raise SystemExit('Apenas releases públicas do Anon Multichat podem gerar avisos.')
-          payload = {'username':'Anon Multichat','allowed_mentions':{'parse':[]},'embeds':[{'title':'Nova versão do Anon Multichat','description':'Versão ' + str(release.get('tag_name','')) + '\nAtualização gratuita disponível para Windows.','url':url,'color':11703789,'fields':[{'name':'Como atualizar','value':'Saia do Multichat pela bandeja, execute o instalador e abra pelo atalho Anon Multichat. Suas configurações são preservadas.'}]}]}
+          notes = str(release.get('body') or '')
+          section = re.search(r'^## Novidades\s*\n(.*?)(?=^## |\Z)', notes, re.M | re.S)
+          bullets = re.findall(r'^[-*] (.+)$', section.group(1) if section else notes, re.M)[:5]
+          news = '\n'.join('• ' + item.strip()[:180] for item in bullets) or '• Melhorias e correções nesta versão. Confira as notas no link abaixo.'
+          version = str(release.get('tag_name', '')).removeprefix('v')[:60]
+          content = '🚀 **Anon Multichat ' + version + ' disponível!**\n\n' + news + '\n\n📥 **Download e notas:**\n' + url + '\n\n**Como atualizar:** saia do Multichat pela bandeja em Sair, execute o instalador .exe e abra pelo atalho Anon Multichat. Suas contas, configurações e links do OBS são preservados.'
+          payload = {'username':'Anon Multichat','allowed_mentions':{'parse':[]},'content':content,'flags':4}
           call(webhook, payload)
           print('Aviso enviado ao canal exclusivo do Anon Multichat.')
 

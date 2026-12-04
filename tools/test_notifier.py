@@ -10,7 +10,7 @@ class Response(io.BytesIO):
 class NotificationTests(unittest.TestCase):
     def simulate(self, actual=CHANNEL, channel=CHANNEL, webhook=FAKE_HOOK, draft=False, wrong_release=False, network_error=False):
         calls = []
-        release = {'draft':draft,'tag_name':'v6.2.0-beta.1','html_url':'https://github.com/AnonStudioOfficial/' + ('Anon-Multistream' if wrong_release else 'Anon-Multichat-Downloads') + '/releases/tag/v6.2.0-beta.1'}
+        release = {'draft':draft,'tag_name':'v6.2.0-beta.1','body':'## Novidades\n\n- Fontes personalizadas.\n- Modelos de alertas.\n\n## Atualização\n- Este item não é novidade.','html_url':'https://github.com/AnonStudioOfficial/' + ('Anon-Multistream' if wrong_release else 'Anon-Multichat-Downloads') + '/releases/tag/v6.2.0-beta.1'}
         with tempfile.TemporaryDirectory() as temp:
             event = pathlib.Path(temp)/'event.json'; event.write_text(json.dumps({'release':release}),encoding='utf-8')
             def urlopen(request, timeout):
@@ -32,7 +32,12 @@ class NotificationTests(unittest.TestCase):
         for args in ({'wrong_release':True},{'draft':True}):
             calls,error=self.simulate(**args); self.assertTrue(error); self.assertFalse(any(c.data for c in calls))
     def test_multichat_only_and_no_mentions(self):
-        calls,error=self.simulate(); self.assertIsNone(error); posted=[c for c in calls if c.data]; self.assertEqual(len(posted),1); body=json.loads(posted[0].data); self.assertEqual(body['allowed_mentions'],{'parse':[]}); self.assertIn('Anon-Multichat-Downloads',body['embeds'][0]['url']); self.assertNotIn(FAKE_HOOK,posted[0].data.decode())
+        calls,error=self.simulate(); self.assertIsNone(error); posted=[c for c in calls if c.data]; self.assertEqual(len(posted),1); body=json.loads(posted[0].data); self.assertEqual(body['allowed_mentions'],{'parse':[]}); self.assertIn('Anon-Multichat-Downloads',body['content']); self.assertNotIn(FAKE_HOOK,posted[0].data.decode())
+        self.assertNotIn('embeds',body); self.assertEqual(body['flags'],4)
+        self.assertIn('**Anon Multichat 6.2.0-beta.1 disponível!**',body['content'])
+        self.assertIn('• Fontes personalizadas.\n• Modelos de alertas.',body['content'])
+        self.assertNotIn('Este item não é novidade.',body['content'])
+        self.assertIn('**Como atualizar:**',body['content']); self.assertLessEqual(len(body['content']),2000)
     def test_network_error_redacted(self):
         _,error=self.simulate(network_error=True); self.assertNotIn('sensitive raw URL',error); self.assertIn('omitidos',error)
 if __name__=='__main__': unittest.main()
